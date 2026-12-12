@@ -1,0 +1,40 @@
+# Eyes for Chop
+
+**MGH Home Lab · Camera study · Nothing installed or tested**
+
+The first thing Chop needs eyes for isn't a server rack. It's knowing whether the coffee is ready. The rest of the camera shelf can follow the same idea: small, live views you open when you want them, without keeping a recording of the room.
+
+## 01 · Coffee: the first feed
+
+Cambridge's [Trojan Room coffee pot](https://www.cl.cam.ac.uk/coffee/qsf.old/coffee.html) was on the lab network in 1991 and [on the web by 1993](https://www.cl.cam.ac.uk/coffee/qsf/timeline.html). The original was grayscale and took about three pictures per minute. That's not a quality problem here; that's the theme. Give the tile a **1991 mode**: small, black-and-white, one frame every 20 seconds. Keep normal live view available when someone actually wants to watch the pour.
+
+My pick is the [Adafruit #5733](https://www.adafruit.com/product/5733), $6.95 before shipping: a tiny bare-board USB webcam with 640 × 480 video and explicitly listed UVC/Linux support. Give it a simple dry mount, and note that its country of manufacture isn't listed. For a China-direct option, [Shenzhen vendor Spotpear](https://spotpear.com/index.php/index/about_us/index.html) lists a [USB camera module](https://spotpear.com/index/product/detail/id/904.html) at $12.89 before shipping, with Pi 4/Linux support and a 320 × 240 mode. Verify the cable variant and total before ordering. The cheapest sticker price I could verify was a [generic Uscallm 480p USB clip webcam](https://www.walmart.com/ip/19032117141): $4.69 plus $4.30 shipping shown for the search location, or $8.99 before tax. Delivered price at MGH, manufacture location, and Linux/UVC compatibility aren't verified. Direct-import listings surfaced, but I couldn't verify a cheaper delivered price. If buying, favor a returnable listing that explicitly says **USB Video Class (UVC)** or borrow an old plug-and-play webcam. Point it at the pot from a dry spot out of the steam; leave the microphone disabled.
+
+## 02 · Fireplace, cooktop, and oven
+
+| View | Where the camera goes | What to check |
+| --- | --- | --- |
+| Fireplace | In the room, looking at the hearth from a side shelf outside the heat and spark zone. | Keep the camera and cable clear of radiant heat and at least 3 ft from the fireplace as a baseline for anything combustible; follow any greater appliance clearance. No mounting in the firebox or over the opening. |
+| Cooktop | A side view from a stable surface outside the hot, greasy area. | Aim across the pan, not down from immediately above it. Keep mounts and cables away from burners, steam, hot surfaces, and walkways. |
+| Oven | Outside the closed door, looking through the existing glass with the factory oven light on. | Try the angle with an existing camera first. Tilt away from reflected room lights and check that the frame shows the rack, not just the door mesh. Keep the camera well back from the door and vents. |
+
+A purpose-built internal option exists: [GE Profile's PTS9000SNSS](https://products.geappliances.com/appliance/gea-specs/PTS9000SNSS/support) has a factory camera; [SmartHQ offers live viewing](https://www.geappliances.com/ge/connected-appliances/ranges-ovens-cooking.htm). That verifies an app view, not an open feed that Chop can embed. The genuinely high-heat [Lenox furnace cameras](https://www.lenoxinst.com/furnace-cameras.html) are industrial installations with cooling systems, not drop-in home oven cameras. No verified fireproof consumer camera for an ordinary oven cavity. No cameras, batteries, or retrofit cables inside a working oven.
+
+These are views for curiosity and checking progress, not permission to leave a fire or stovetop unattended. See the [U.S. Fire Administration's cooking guidance](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/) and [fireplace clearances](https://www.usfa.fema.gov/downloads/pdf/publications/holiday-fire-safety-at-home-handout.pdf).
+
+## 03 · Dishwasher: how to get a live view without a hole
+
+**Use a factory viewing window.** A [COMFEE 5L Mini](https://shop.feelcomfee.com/products/mini-dishwasher) is sold with a viewing window; a [HAVA R01](https://havalab.com/products/r01-dishwasher) has a glass door and interior light. A dry USB camera outside the window sends a continuous local view without relying on Wi-Fi through the tub or passing a cable through the seal. These are options if a countertop dishwasher already makes sense, not a reason to replace a working machine. Visibility through condensation and the on-time of the built-in light are untested. Even with a live feed, hot spray can hide the plate for a while.
+
+**Why not an action camera?** [GoPro's Quik live streaming](https://community.gopro.com/s/article/How-To-Live-Stream-From-Your-GoPro?language=en_US) uses Wi-Fi or a hotspot; the [HERO13 Black specs](https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html?option-id=HERO13SB-ND&tab=tech-specs) list a 40 °C maximum operating ambient temperature. A metal tub can weaken the link, and its [Contacto magnetic door](https://gopro.com/en/us/shop/mounts-accessories/contacto-door/ADCON-041.html) is for power, not a documented through-door video solution. The [DJI Osmo Action 5 Pro](https://www.dji.com/support/product/osmo-action-5-pro) and [Insta360 Ace Pro 2](https://www.insta360.com/specs/ace-pro2) are waterproof in their specified conditions but both list a 45 °C operating maximum. For comparison, [one GE sanitize cycle](https://products.geappliances.com/appliance/gea-support-search-content?contentId=18639) uses a 155 °F (68 °C) final rinse. Waterproof depth ratings don't establish hot detergent, steam, pressure-jet, or heated-dry compatibility. Switching to local recording doesn't solve those problems.
+
+**Why not a wired probe?** The wired [Axis F4105-SLRE](https://www.axis.com/dam/public/cf/c1/57/datasheet-axis-f4105-slre-dome-sensor-en-US-437248.pdf) is an interesting industrial comparison: IP6K9K, separate main unit, hot-pressure-wash protection, but its normal operating limits are 55 °C with IR off and 45 °C with IR on. A cleaning protection rating doesn't equal continuous operation in a dishwasher. A real internal system would need a manufacturer-approved sealed optical or electrical pass-through and documented ratings for the entire cycle, including the window, feedthrough, lighting, and drying. No safe consumer retrofit was verified for an opaque dishwasher. Don't pinch a cord in the gasket, drill the tub, or bypass the latch. A transparent demonstration tub with the camera outside can scratch the curiosity itch without modifying an appliance.
+
+## What Chop would actually do
+
+1. **Capture:** A basic USB camera on a nearby Pi. If it appears as a Linux V4L2 video device, [µStreamer](https://github.com/pikvm/ustreamer) can serve a simple MJPEG view. Start at 480p and modest frame rate; turn only the coffee thumbnail down to nostalgic speeds.
+2. **View:** Open feeds on demand to keep ChopPi from decoding five streams while nobody is watching. Mark each tile **Live**, **Stale**, or **Offline**, with a last-frame timestamp. Prefer one live camera at first. A sample still is not a live indicator.
+3. **Access:** Keep feeds available privately while the host and cameras are powered. For travel, use the MGH VPN and grant access to the viewer only. No WAN port forwarding, public stream URLs, room-wide angles, microphone, or recording by default. The public wiki documents the design, never the live feeds, addresses, or credentials.
+4. **Verify:** Before adding a second camera, check the actual USB device on Linux, test an hour of viewing and a disconnect/reconnect, and confirm the stream can't be opened by an unauthorized client. Check for reflections and whether the first frame is current. Treat appliance-integrated app views as separate unless a supported local feed is documented.
+
+**Build order:** Coffee first. Fireplace or oven glass next once there is a good dry sightline. Dishwasher only with an existing or factory viewing window, unless an appliance maker offers a supported alternative.

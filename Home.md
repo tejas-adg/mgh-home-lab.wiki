@@ -26,6 +26,10 @@ Start with [Tailscale subnet routing](https://tailscale.com/docs/features/subnet
 3. Test the desktop at 1080p first, and note home upload speed, latency, dropped frames, and whether the connection is direct or relayed. Test Windows lock, display sleep, normal lid behavior, and restart independently. Don’t disable the lock or rely on automatic sign-in.
 4. Verify recovery after a planned restart and keep an independent backup. Never publish addresses, real network diagrams, keys, or pairing PINs here.
 
+## Camera shelf
+
+[Eyes for Chop](Eyes-for-Chop) starts with a tiny live coffee cam. It also compares ways to see a fireplace, cooktop, oven, and dishwasher without modifying appliances.
+
 ## Project tracking
 
 Use real repository issues and three board states: **To Do**, **In Progress**, and **Done**. Leave the board empty until implementation starts. Add **Tested and Verified** only after repeatable checks exist.
